@@ -6,7 +6,8 @@ const computerBoard = [];
 const playerGrid = document.getElementById("player-board");
 const computerGrid = document.getElementById("computer-board");
 
-const statusText = document.getElementById("status");
+const statusText = document.querySelector(".status-text");
+const statusElement = document.getElementById("status");
 
 const SHIPS = [4, 3, 3, 2, 2];
 const SHIP_COLORS = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71", "#9b59b6"];
@@ -18,6 +19,19 @@ const computerTargets = [];
 const computerIgnored = new Set();
 let playerShips = [];
 let computerShips = [];
+
+function setStatus(message, state = "") {
+    statusElement.classList.remove("hit", "game-over");
+    if (state) statusElement.classList.add(state);
+    statusText.textContent = message;
+}
+
+function updateShipCounts() {
+    const playerActive = playerShips.filter(ship => !ship.sunk).length;
+    const computerActive = computerShips.filter(ship => !ship.sunk).length;
+    document.getElementById("fleet-count").textContent = `${playerActive} active`;
+    document.getElementById("enemy-count").textContent = `${computerActive} targets`;
+}
 
 function getAudioContext() {
     if (!audioContext) {
@@ -154,7 +168,7 @@ function drawPlayerShips() {
 
         if (shipIndex >= 0) {
             cell.classList.add("ship");
-            cell.style.backgroundColor = SHIP_COLORS[shipIndex];
+            cell.style.setProperty("--ship-color", SHIP_COLORS[shipIndex]);
         }
     });
 }
@@ -169,6 +183,7 @@ function checkShipSunk(board, ships, gridElement, shipIndex) {
             `.cell[data-row="${row}"][data-col="${col}"]`
         ).classList.add("sunk");
     });
+    updateShipCounts();
 }
 
 function playerShoot(e) {
@@ -191,7 +206,7 @@ function playerShoot(e) {
         cell.classList.add("hit");
         checkShipSunk(computerBoard, computerShips, computerGrid, value);
         playHitSound();
-        statusText.textContent = "Hit! Shoot again";
+        setStatus("Direct hit — fire again", "hit");
         checkWin();
         return;
     }
@@ -199,7 +214,7 @@ function playerShoot(e) {
     computerBoard[row][col] = -2;
     cell.classList.add("miss");
     playMissSound();
-    statusText.textContent = "Miss! Computer's turn";
+    setStatus("Miss — enemy turn");
     checkWin();
 
     if (!gameOver) {
@@ -225,7 +240,6 @@ function ignoreAdjacentCells(ship) {
         }
     });
 
-    // Remove candidates queued before the ship was sunk.
     for (let i = computerTargets.length - 1; i >= 0; i--) {
         const { row, col } = computerTargets[i];
         if (computerIgnored.has(`${row},${col}`)) computerTargets.splice(i, 1);
@@ -310,10 +324,10 @@ function computerTurn() {
 
     if (!gameOver) {
         if (value > 0) {
-            statusText.textContent = "Computer hit! Computer shoots again";
+            setStatus("Enemy hit — incoming fire", "hit");
             setTimeout(computerTurn, 400);
         } else {
-            statusText.textContent = "Your turn";
+            setStatus("Your turn");
         }
     }
 }
@@ -332,13 +346,13 @@ function checkWin() {
 
     if (computerAlive === 0) {
         gameOver = true;
-        statusText.textContent = "🎉 You Win!";
+        setStatus("Victory — sector secured", "game-over");
         playWinSound();
     }
 
     if (playerAlive === 0) {
         gameOver = true;
-        statusText.textContent = "💀 Computer Wins!";
+        setStatus("Defeat — fleet lost", "game-over");
         playMissSound();
     }
 }
@@ -355,13 +369,15 @@ function newGame() {
     computerShips = placeShips(computerBoard);
 
     drawPlayerShips();
-    statusText.textContent = "Your turn";
+    updateShipCounts();
+    setStatus("Your turn");
 }
 
 const muteButton = document.getElementById("mute");
 muteButton.addEventListener("click", () => {
     muted = !muted;
-    muteButton.textContent = muted ? "🔇 Unmute" : "🔊 Mute";
+    muteButton.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+    muteButton.setAttribute("title", muted ? "Unmute sound" : "Mute sound");
     muteButton.setAttribute("aria-pressed", String(muted));
 
     if (!muted) getAudioContext();
