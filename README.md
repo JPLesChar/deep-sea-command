@@ -15,8 +15,7 @@ Unlike the traditional 10×10 version, this game uses an 8×8 board, making each
 - ✅ No installation required
 
 ## Play Online
-
-https://jpleschar.github.io/battleship-game/
+https://jpleschar.github.io/deep-sea-command/
 
 ## Technologies
 
