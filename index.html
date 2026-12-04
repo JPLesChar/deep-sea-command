@@ -3,36 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>8×8 Battleship</title>
+    <meta name="theme-color" content="#07111f">
+    <title>Deep Sea Command</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
 <body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"><span></span></div>
+                <div>
+                    <p class="eyebrow">TACTICAL GRID</p>
+                    <h1>Deep Sea <strong>Command</strong></h1>
+                </div>
+            </div>
 
-    <h1>🚢 Battleship 8×8</h1>
+            <div class="topbar-actions">
+                <div id="status" class="status" role="status" aria-live="polite">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Your turn</span>
+                </div>
+                <button id="mute" class="icon-button" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+                    <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7M18 6a8 8 0 0 1 0 12"/></svg>
+                    <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></svg>
+                </button>
+            </div>
+        </header>
 
-    <div id="status">Your turn</div>
+        <section class="mission-grid" aria-label="Battleship game boards">
+            <article class="board-panel fleet-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-kicker">Home waters</p>
+                        <h2>Your Fleet</h2>
+                    </div>
+                    <div class="panel-badge"><span class="pulse-dot"></span><span id="fleet-count">5 active</span></div>
+                </div>
+                <div class="board-frame">
+                    <div class="coordinate-row" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+                    <div id="player-board" class="board" aria-label="Your fleet board"></div>
+                </div>
+            </article>
 
-    <div class="boards">
+            <article class="board-panel enemy-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="panel-kicker">Enemy sector</p>
+                        <h2>Enemy Waters</h2>
+                    </div>
+                    <div class="panel-badge enemy"><span class="pulse-dot"></span><span id="enemy-count">5 targets</span></div>
+                </div>
+                <div class="board-frame">
+                    <div class="coordinate-row" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+                    <div id="computer-board" class="board enemy-board" aria-label="Enemy waters board"></div>
+                </div>
+            </article>
+        </section>
 
-        <div>
-            <h2>Your Fleet</h2>
-            <div id="player-board" class="board"></div>
-        </div>
+        <footer class="command-bar">
+            <div class="legend" aria-label="Board legend">
+                <span><i class="legend-dot ship-dot"></i>Fleet</span>
+                <span><i class="legend-dot hit-dot"></i>Hit</span>
+                <span><i class="legend-dot miss-dot"></i>Miss</span>
+            </div>
 
-        <div>
-            <h2>Enemy Waters</h2>
-            <div id="computer-board" class="board"></div>
-        </div>
-
-    </div>
-
-    <div class="game-buttons">
-        <button id="restart">New Game</button>
-        <button id="mute" type="button" aria-pressed="false">🔊 Mute</button>
-    </div>
+            <button id="restart" class="primary-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6"/></svg>
+                New Game
+            </button>
+        </footer>
+    </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>
