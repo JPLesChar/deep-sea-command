@@ -1,4 +1,4 @@
-# 🚢 Battleship 8×8
+# 🚢 Battleship 2
 
 A fast-paced Battleship game designed for short, addictive matches.
 
